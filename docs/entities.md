@@ -20,7 +20,7 @@
 | `url` | 可选，contact 必填 | HTTP(S) 相关网址，contact 额外允许单个邮箱的 `mailto:` |
 | `redirect` | `false` | 详情是否跳转到 url；启用时必须提供 HTTP(S) 目标，不能自动打开邮件应用 |
 | `noindex` | `false` | 控制索引及 sitemap、llms.txt、JSON-LD，不控制列表、摄影或关联 |
-| `showHeader` | `true` | 显示自动头部；关闭仍保留封面、正文、目录和关联区域 |
+| `showHeader` | `true` | 控制自动头部，关闭仍保留封面、正文和目录 |
 
 布尔字段仅接受 YAML 布尔值。tags、keywords 推荐数组，也支持英文逗号分隔字符串。未知属性报错；不接受 `id`、`slug`、`order`、`related`、`extensions` 或旧的文档级 `photography`。今后确需专属属性时直接在类型与校验器中定义。
 
@@ -62,7 +62,7 @@ redirect: true
 
 首页保留 WELCOME.md、3 篇文章、6 张摄影照片条、全部项目卡片、全部朋友名称标记及页脚联系方式图标。朋友自动名称使用 name，悬浮卡片使用 title。页脚联系方式直接访问 url；其他实体链接访问本站详情。
 
-详情共用正文、目录、图片与灯箱。非文章头部可以展示 icon 和外链入口；正文允许为空。showHeader 不影响 SEO。非跳转详情末尾直接展示关联的实体列表，不显示标题；反向引用列表保留“引用此文档的内容”标题。空集合不显示，按日期倒序与 slug 排序。
+详情共用正文、目录、图片与灯箱。非文章头部可以展示 icon 和外链入口，正文允许为空。showHeader 不影响 SEO。所有详情页都以正文结束，不在文末自动追加引用或反向引用列表。正文中的链接、悬浮预览、独立卡片和集合按原有规则渲染。
 
 共享渲染器为 `lib/entity-rendering.ts`，React 的 Entity、EntityList 与 Markdown 共用默认模板和类型覆盖。文章列表也使用 Entity；所有悬浮预览共用默认 popover 配置中的标准实体卡片。详情通过 EntityDetail、EntityHeader 组织，头部差异读取同一展示配置。各实体的六种形态、组件职责和扩展方式见 [实体渲染形态与组件映射](./entity-rendering-design.md)。
 
@@ -86,7 +86,7 @@ redirect: true
 
 识别 `/slug`、`/slug/`、`/slug.md`、本站绝对地址和相对地址。身份忽略 query/hash，导航保留它们。外部网址不会反查 url 字段，因此要建立关联应写本站内链。
 
-先对全部原始 Markdown 提取引用，再展开卡片或集合：hidden、noindex、redirect 文档均在索引中。重复引用去重，自引用忽略，互相引用合法。集合展开不会给全部成员建立关系；图片 token、代码、WELCOME.md、系统导航和自动关联区域不生成文档间关系。
+先对全部原始 Markdown 提取引用，再展开卡片或集合。hidden、noindex、redirect 文档均在索引中。重复引用去重，自引用忽略，互相引用合法。集合展开不会给全部成员建立关系。图片 token、代码、WELCOME.md 和系统导航不生成文档间关系。
 
 `lib/content-index.ts` 先读取所有 metadata，再提取引用；`lib/entity-metadata.ts` 统一校验；`lib/posts.ts` 负责正文、图片、详情和订阅；`lib/markdown-refs.ts` 负责内链识别与展开。读取索引不会递归渲染目标文档。
 

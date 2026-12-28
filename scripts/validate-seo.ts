@@ -142,6 +142,7 @@ async function main() {
     if (!post.redirect) {
     const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
     assert.ok(body.includes(post.content), `${post.slug}: body missing from static HTML`);
+    assert.ok(!/<\/article>\s*<aside\b[^>]*aria-label="文档关联"/.test(body), `${post.slug}: unexpected automatic reference lists after the document`);
     const header = body.match(/<header class="article-header">([\s\S]*?)<\/header>/)?.[1] || '';
     assert.equal(tags(header, 'h1').length, post.showHeader && post.showTitle ? 1 : 0, `${post.slug}: incorrect visible title`);
     assert.equal(header.includes('class="article-meta '), Boolean(post.showHeader && (post.date || post.location || post.tags.length)), `${post.slug}: incorrect visible metadata`);

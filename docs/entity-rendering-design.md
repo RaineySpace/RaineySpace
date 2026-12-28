@@ -11,9 +11,9 @@
 | 行内文字 | 正文中的实体链接 | 行内模板的 `text` 外观 |
 | 名称标记 | 紧凑名称，可带图标，例如首页朋友 | 行内模板的 `chip` 外观 |
 | 纯图标 | 例如首页联系方式 | 行内模板的 `icon` 外观，保留无障碍名称 |
-| 独立卡片 | 列表项、独占段落的实体引用、关联区域 | 按类型选择卡片模板 |
+| 独立卡片 | 列表项、独占段落的实体引用 | 按类型选择卡片模板 |
 | 悬浮卡片 | 行内链接的预览 | 共享悬浮容器与标准卡片模板，有封面时上图下文，否则左图右文 |
-| 详情页 | `/<slug>/` | 共享详情结构、头部、封面、正文、目录和关联区域 |
+| 详情页 | `/<slug>/` | 共享详情结构、头部、封面、正文和目录 |
 
 前三种形态属于同一行内模板。悬浮卡片是卡片的使用场景，由 `popover` 配置选择已有模板及封面、图标策略。集合负责排列和筛选多个实体，`redirect` 负责详情访问行为。摄影仍由图片视图处理，不属于实体类型或实体渲染形态。
 
@@ -74,7 +74,7 @@
 | [markdown-refs.ts](../lib/markdown-refs.ts) | 识别普通内链并调用同一分派入口；关系在展开前提取 |
 | [MarkdownContent](../app/components/MarkdownContent.tsx) | 正文 HTML、实体交互、图片和灯箱 |
 | [useEntityPopovers](../app/components/useEntityPopovers.ts) | 悬浮定位、鼠标、键盘、触控和关闭行为，不选择模板 |
-| [EntityDetail](../app/components/EntityDetail.tsx) | 接收派生的 `Post` 数据，组织目录、头部、正文和双向关联，不加载内容 |
+| [EntityDetail](../app/components/EntityDetail.tsx) | 接收派生的 `Post` 数据，组织目录、头部和正文，不在文末追加引用或反向引用列表 |
 | [EntityHeader](../app/components/EntityHeader.tsx) | 自动头部及封面，读取类型映射中的图标策略和网址文案 |
 | [详情路由](../app/[slug]/page.tsx) | 数据加载、静态参数、SEO、JSON-LD 和跳转 |
 
@@ -103,7 +103,7 @@ React 卡片列表使用 `HoverCardList`，Markdown 独立集合展开使用 `.e
 <EntityList items={contacts} variant="inline" appearance="icon" size="sm" external newTab />
 ```
 
-首页文章和集合页显式使用 `h2`，嵌入卡片和关联区域默认 `h3`，悬浮内容使用 `span`。默认链接本站实体；只有明确的联系动作使用 `url`。HTTP(S) 联系动作可打开新窗口，`mailto:` 不设置新窗口；跳转实体的本地链接保留绕过页面过渡的标记。作者链接中的 query、hash、`.md` 地址保留。
+首页文章和集合页显式使用 `h2`，嵌入卡片默认使用 `h3`，悬浮内容使用 `span`。默认链接本站实体，只有明确的联系动作使用 `url`。HTTP(S) 联系动作可打开新窗口，`mailto:` 不设置新窗口。跳转实体的本地链接保留绕过页面过渡的标记。作者链接中的 query、hash、`.md` 地址保留。
 
 ## 验证与维护
 
