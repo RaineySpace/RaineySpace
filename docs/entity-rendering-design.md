@@ -89,7 +89,7 @@ React 卡片列表使用 `HoverCardList`，Markdown 独立集合展开使用 `.e
 | 参数组 | 属性与默认值 |
 |---|---|
 | 卡片 | `variant?: 'card'`，`headingLevel` 默认 `h3`，`showIcon` 默认 true；文章固定使用无图标模板 |
-| 行内 | `variant: 'inline'`，`appearance` 默认 text，`size` 可选 sm/md/lg，`showIcon` 默认 true；text / chip 显示图标、名称和 ↗，icon 保持纯图标；text 图标默认随字号缩放 |
+| 行内 | `variant: 'inline'`，`appearance` 默认 text，`size` 可选 sm/md/lg。text 的 `showIcon` 默认取 `Boolean(item.icon)`，无图标时仅显示文字和 ↗，有图标时随字号缩放。chip 和 icon 的 `showIcon` 默认 true，缺图标时保留首字占位 |
 | 行内悬浮 | `hoverCard` 默认 true，`popoverShowIcon` 默认 true；关闭时隐藏图标及首字占位，但仍可显示封面。`placement` 默认 auto，可设 top |
 | 导航 | `external`、`newTab` 默认 false；公共导航逻辑处理链接属性，文章卡片固定使用本站地址 |
 | 内部上下文 | `root` 以及作者提供的 HTML/href 仅供 HTML 渲染入口使用，不是 React 展示参数；封面策略由映射传给内部模板 |

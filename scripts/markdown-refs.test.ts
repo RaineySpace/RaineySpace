@@ -32,6 +32,18 @@ test('only top-level sole text links expand; query/hash/files and nested links p
   assert.match(render('[anchor](/p/#top)'), /href="\/p\/#top"/);
 });
 
+test('inline references and collection members omit missing icons without changing previews', () => {
+  const article = entity('2016', { title: '2016 · 就这样', cover: './cover.webp' });
+  const withoutIcon = new Map([[article.slug, article]]);
+  const withIcon = new Map([[article.slug, { ...article, icon: '/icon.svg' }]]);
+  for (const source of ['翻了翻[十年前的年鉴](/2016/)。', '文章有[这些](/article/)。']) {
+    const html = render(source, withoutIcon);
+    assert.doesNotMatch(html, /entity-inline-(?:media|icon|fallback)/);
+    assert.ok(html.includes(renderEntityCardHtml(article, { root: 'span' })));
+    assert.match(render(source, withIcon), /entity-inline-icon" src="\/icon\.svg"/);
+  }
+});
+
 test('collections use cards standalone and inline entities in prose without creating member relationships', () => {
   assert.match(render('[projects](/project/)'), /entity-card-list/);
   const inline = render('See [projects](/project/).');

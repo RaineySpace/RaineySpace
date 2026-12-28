@@ -118,6 +118,9 @@ test('optional icons, previews and article metadata retain their display policie
   const missingIcon = renderEntityHtml({ ...item, icon: '' });
   assert.doesNotMatch(missingIcon, /<img/);
   assert.match(missingIcon, /entity-card-fallback">😀</);
+  for (const appearance of ['chip', 'icon'] as const) {
+    assert.match(renderEntityInlineHtml({ ...item, icon: '' }, { appearance }), /entity-inline-fallback">😀</);
+  }
   assert.doesNotMatch(renderEntityHtml(item, { showIcon: false }), /entity-card-media/);
   assert.doesNotMatch(renderEntityInlineHtml(item, { popoverShowIcon: false }), /entity-card-media/);
   assert.doesNotMatch(renderEntityInlineHtml(item, { hoverCard: false }), /entity-chip-popover/);
